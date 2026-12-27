@@ -1,0 +1,54 @@
+{
+	"name": "pi-roam-folder",
+	"version": "0.1.0",
+	"description": "Organize chat sessions into folders: bare places in Coding that hold sessions and nested folders, with no start folder, machine or model of their own.",
+	"keywords": [
+		"pi-roam-plugin",
+		"pi-roam",
+		"sessions",
+		"folders"
+	],
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.11.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.11.0",
+		"@biomejs/biome": "2.3.5",
+		"@types/node": "22.19.19",
+		"typescript": "7.1.1-rc"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\""
+	},
+	"files": [
+		"plugin.json",
+		"plugin.ts",
+		"contract.ts",
+		"messages.ts",
+		"server.ts",
+		"web.tsx",
+		"CHANGELOG.md"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"author": "jacobhausler",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jacobhausler/pi-roam-folder.git"
+	},
+	"homepage": "https://github.com/jacobhausler/pi-roam-folder#readme",
+	"bugs": {
+		"url": "https://github.com/jacobhausler/pi-roam-folder/issues"
+	}
+}
