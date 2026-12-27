@@ -12,3 +12,6 @@ export const Folder = folderPlugin.workspace("folder", {
 	make: { atLeast: editor },
 	input: obj({}),
 });
+
+/** The folder's own view (`local.folder.folder`): the start composer at the folder. */
+export const FolderView = folderPlugin.view("folder");

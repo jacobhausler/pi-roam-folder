@@ -16,17 +16,16 @@ Requires Pi Roam 1.11 or later in the 1.x series, with Coding (`pi.coding`) and 
 
 - **Make one:** in Coding, open the ⋯ menu beside **+ New** and choose **New Folder**; or press ⌘K → **New thing…** and pick **Folder**. Name it and press **Make**.
 - **Put sessions in it:** a session's row menu **Move…** moves it into a folder, or out to Global or another place. Moving a session changes where it lives in the sidebar, never where its agents work or the model it uses.
-- **Nest:** a folder holds folders as well as sessions, to any depth. It also holds documents and the other things any place holds.
-- **Start a session there:** open the folder and choose **New here** → **Session**, or press ⌘K → **New session** with the folder shown. With no Session defaults of its own the folder inherits Global's, so the session works in a scratch folder on This device until you pick a folder in Where.
-- **A folder is a place:** Share, Rename, Move, Archive and Delete are in its row's ⋯ menu; its Settings lists what lives in it.
-- **A project layer, if you want one:** in a folder's Settings choose **New here** → **Instructions** and write its text. Every session at or below the folder gets it in the prompt, after the instructions of the places above. **Session defaults** at the folder give sessions started there a start folder, machine and model. Together they make the folder a lightweight project. The built-in project still needs a full folder path and a machine when it is made.
-- **Clicking a folder** opens its Settings face: a folder has no view of its own. **New here** there starts a session, or adds Instructions and Session defaults.
+- **Nest:** a folder holds folders as well as sessions, to any depth.
+- **Drag to organize:** in the desktop sidebar, drag a session or folder row onto another folder (or a project) row to move it there; drag it onto **Move to Global** (which takes Search's place while you drag) to move it out to the top level. A folder takes everything inside it. Drops use Pi's own Move rules and default options; if a move would take inherited access or resources away, a confirm asks first.
+- **Open a folder, start a session:** clicking a folder opens the coding app's start composer with Where preset to the folder — the same screen a project opens. Write the first message to start a session there. With no Session defaults of its own the folder inherits Global's, so the session works in a scratch folder on This device until you pick a folder in Where. The folder row's ⋯ → **New** and ⌘K → **New session** open the same composer.
+- **A folder is a place:** Share, Rename, Move, Archive and Delete are in its row's ⋯ menu; its **Settings** there lists what lives in it and the configuration it inherits from Global.
 
 ## What it is
 
 - One workspace kind, `local.folder.folder`, declared with Pi Roam's own machinery: a non-leaf place (`leaf: false`) that an Editor of the place above may make (`make: { atLeast: editor }`), with an empty input.
-- No files on disk, no store, no agent tools, no app, no view. The Coding rail draws a folder like any place; nested folders, move, rename, archive, share and delete, the add sheet and the **Recommended** entries are the built-ins'.
-- It adds no instruction layer of its own: the built-in **Instructions** (`pi.prompt.instructions`) and **Session defaults** (`pi.sessions.defaults`) work at any place, and `AGENTS.md` files are still read from the folder each session works in.
+- No files on disk, no store, no agent tools, no app. One view: the coding app's own start composer at the folder (`StartComposer`), so opening a folder shows the composer there, not a page of its own. The Coding rail draws a folder like any place; nested folders, move, rename, archive, share and delete, the add sheet and the **Recommended** entries are the built-ins'.
+- It adds no instruction layer of its own: the built-in **Instructions** (`pi.prompt.instructions`) and **Session defaults** (`pi.sessions.defaults`) work at any place, and `AGENTS.md` files are still read from the folder each session works in. A folder carries no settings of its own: sessions in it inherit Global's providers, models and instructions exactly as sessions outside. For a project with its own start folder and instructions, use Pi's built-in Project.
 
 ## Development
 

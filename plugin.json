@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "local.folder",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"title": "Folder",
 	"description": "Organize chat sessions into folders: bare places in Coding that hold sessions and nested folders, with no start folder, machine or model of their own.",
 	"icon": "folder",
